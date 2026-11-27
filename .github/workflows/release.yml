@@ -6,6 +6,13 @@ on:
     tags:
       - 'v*'
 
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release-Tag (z.B. v0.1.0)'
+        required: true
+        type: string
+
 permissions:
   contents: write
 
@@ -13,9 +20,14 @@ jobs:
   build-release:
     runs-on: ubuntu-latest
 
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
     steps:
-      - name: Checkout
+      - name: Checkout release tag
         uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref_name }}
 
       - name: Create WordPress Plugin ZIP
         run: |
@@ -25,14 +37,14 @@ jobs:
           cp -r includes assets dist/rot-seo/
 
           cd dist
-          zip -qr "../rot-seo-${GITHUB_REF_NAME}.zip" rot-seo
+          zip -qr "../rot-seo-${RELEASE_TAG}.zip" rot-seo
 
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "rot-seo-${GITHUB_REF_NAME}.zip" \
-            --title "ROT SEO $GITHUB_REF_NAME" \
+          gh release create "$RELEASE_TAG" \
+            "rot-seo-${RELEASE_TAG}.zip" \
+            --title "ROT SEO $RELEASE_TAG" \
             --generate-notes \
             --verify-tag
