@@ -1,0 +1,38 @@
+
+name: Build ROT SEO Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Create WordPress Plugin ZIP
+        run: |
+          mkdir -p dist/rot-seo
+
+          cp rot-seo.php README.md dist/rot-seo/
+          cp -r includes assets dist/rot-seo/
+
+          cd dist
+          zip -qr "../rot-seo-${GITHUB_REF_NAME}.zip" rot-seo
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "rot-seo-${GITHUB_REF_NAME}.zip" \
+            --title "ROT SEO $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag
