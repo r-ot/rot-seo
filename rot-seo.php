@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ROT SEO
  * Description: Schlanke SEO- und Social-Metadaten pro Inhalt sowie Noindex-Regeln pro Post Type.
- * Version: 0.1.1
+ * Version: 0.1.2
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: ROT
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROT_SEO_VERSION', '0.1.1' );
+define( 'ROT_SEO_VERSION', '0.1.2' );
 define( 'ROT_SEO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'ROT_SEO_URL', plugin_dir_url( __FILE__ ) );
 

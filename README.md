@@ -40,3 +40,18 @@ Den Ordner `rot-seo` in `wp-content/plugins/` legen und **ROT SEO** aktivieren. 
 4. Einen Post Type auf Standard-noindex setzen; einzelne Ausnahme auf „indexieren“ setzen.
 5. Post-Type-Archiv, Block-Editor und Classic Editor sowie WP-Sichtbarkeitseinstellung testen.
 6. In Caching-Plugins / CDN den Cache nach Änderungen leeren.
+
+
+## Changelog
+
+### v0.1.2 – 2026-12-01
+- Dokumentation und Changelog aktualisiert.
+- Überflüssige Whitespaces bereinigt.
+- Stabilisierter Release-Stand nach dem SEO-Description-Fix.
+
+### v0.1.1 – 2026-12-01
+- Fatal Error durch den ungültigen Aufruf von `strip_blocks()` behoben.
+
+### v0.1.0
+- Initial Release mit SEO-Titeln, Meta-Descriptions,
+  Open Graph, Twitter Cards und Noindex-Steuerung.
