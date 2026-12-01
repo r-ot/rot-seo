@@ -52,7 +52,9 @@ final class Rot_Seo_Output {
             return '';
         }
         $source = has_excerpt( $id ) ? $post->post_excerpt : $post->post_content;
-        $source = wp_strip_all_tags( strip_shortcodes( strip_blocks( $source ) ) );
+        
+        $source = wp_strip_all_tags( strip_shortcodes( $source ) );
+
         $source = trim( preg_replace( '/\s+/u', ' ', $source ) );
         return wp_html_excerpt( $source, 160, '…' );
     }
